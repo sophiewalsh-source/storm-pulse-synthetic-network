@@ -103,3 +103,9 @@ Important outputs include:
 - USGS streamgage 11381500
 - Red Bluff precipitation station
 - Project synthetic stream network geodatabase
+
+## Archived version
+
+This project is archived on Zenodo:
+
+[https://doi.org/10.5281/zenodo.25590935](https://doi.org/10.5281/zenodo.25590935)

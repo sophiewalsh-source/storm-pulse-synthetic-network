@@ -46,3 +46,9 @@ watershed-project/
 ├── index.html
 └── README.md
 ```
+
+## Archived version
+
+The project is archived on Zenodo and is available at:
+
+https://doi.org/10.5281/zenodo.25590935
