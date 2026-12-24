@@ -1,0 +1,105 @@
+---
+title: "Storm Pulse Through a Synthetic Stream Network"
+author: "Sophie Walsh"
+date: "2026-12-24"
+format:
+  html:
+    toc: true
+    code-fold: true
+    theme: cosmo
+---
+
+## Project overview
+
+This project models the movement of a storm pulse through a synthetic stream network in the Mill Creek Watershed, California. The animation links observed precipitation, observed discharge, and a length-based travel-time model for the stream network.
+
+## Study area and data
+
+The analysis uses the Mill Creek Watershed and USGS streamgage 11381500.
+
+Precipitation data were obtained from the Red Bluff precipitation station. Discharge data were obtained from USGS streamgage 11381500. All timestamps were standardized to UTC.
+
+The synthetic stream network contains 6,358 reaches and is stored in the project geodatabase.
+
+## Storm-event selection
+
+The selected event occurred from November 20–23, 2024. The event was selected using the largest complete storm-event rule with a six-hour dry-gap criterion.
+
+The event included 69 hourly precipitation records.
+
+Total event precipitation was:
+
+- 138.684 mm total precipitation
+- 5.842 mm maximum hourly precipitation
+- Rainfall peak: November 20, 2024 at 18:54 UTC
+- Discharge peak: November 23, 2024 at 05:54 UTC
+
+## Effective precipitation
+
+Effective precipitation was calculated by applying an event-derived watershed coefficient to the observed precipitation series.
+
+The selected coefficient was **0.847**.
+
+
+This coefficient was calculated from observed discharge using a three-day pre-event median baseflow and a 14-day response window. It is a modeling parameter for the visualization and is not a direct measurement of physical water velocity.
+
+## Synthetic network and travel-time model
+
+The stream network was represented as a directed graph using upstream and downstream node identifiers.
+
+The network contains:
+
+- 6,358 reaches
+- 6,358 unique reach identifiers
+- No missing node identifiers
+- No self-loops
+- No duplicate connections
+- A directed acyclic graph structure
+- One outlet node: 6951
+
+The longest network path was 107,846 m.
+
+Travel time was assigned proportionally to reach length. The effective travel-time coefficient was calibrated so that the longest network path matched the observed rainfall-peak-to-discharge-peak lag.
+
+The calibrated coefficient was 0.547 hours per kilometer. The longest cumulative modeled travel time was approximately 59 hours.
+
+## Animation
+
+The animation uses one frame for each hourly event time. Stream color represents lagged effective precipitation, while line width represents Strahler stream order.
+
+![Storm pulse animation through the synthetic stream network](outputs/storm_animation.gif)
+
+A static preview is shown below.
+
+![Static animation preview](outputs/composite_frame_final.png)
+
+## Results
+
+The animation shows the effective precipitation pulse entering the synthetic network and propagating downstream according to cumulative reach length.
+
+The observed rainfall peak preceded the observed discharge peak by approximately 59 hours. The discharge hydrograph and hourly precipitation series use the same UTC time index as the network animation.
+
+## Limitations
+
+This model is a simplified visualization of storm-pulse movement through a synthetic network. The travel-time coefficient was calibrated to the observed event lag and should not be interpreted as a measured physical water velocity.
+
+The model does not explicitly represent channel slope, hydraulic geometry, changing flow velocity, storage, infiltration variation, or spatially distributed precipitation.
+
+## Reproducibility
+
+The primary workflow is organized into the following scripts:
+
+- `R/05_route_network.R` validates and routes the synthetic network.
+- `R/06_create_animation.R` creates the animation frames and GIF.
+
+Important outputs include:
+
+- `outputs/pulse_frames.csv`
+- `outputs/storm_animation.gif`
+- `outputs/composite_frame_final.png`
+
+## Sources
+
+- USGS streamgage 11381500
+- Red Bluff precipitation station
+- Project synthetic stream network geodatabase
